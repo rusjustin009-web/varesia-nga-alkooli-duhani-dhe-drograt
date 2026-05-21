@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varësia nga Alkooli, Duhani dhe Drograt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#fafae9;
+    --bg2:#faf0ab;
+    --bg3:#e7eefb;
+    --surface:#ffffff;
+    --border:rgba(0,0,0,0.07);
+    --text:#1c2231;
+    --muted:#4f556a;
+    --subtle:#7f87a0;
+    --alc:#d4a017;
+    --alc2:#f0c23a;
+    --alc-dim:rgba(212,160,23,0.08);
+    --alc-glow:rgba(212,160,23,0.15);
+    --tob:#6da87a;
+    --tob2:#8dcc9a;
+    --tob-dim:rgba(109,168,122,0.08);
+    --tob-glow:rgba(109,168,122,0.15);
+    --drg:#c04040;
+    --drg2:#e05555;
+    --drg-dim:rgba(192,64,64,0.08);
+    --drg-glow:rgba(192,64,64,0.15);
+  }
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+  body{background:linear-gradient(135deg, var(--bg), var(--bg2));color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+
+  /* GRAIN OVERLAY */
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.25}
+
+  /* NAVIGATION */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 3rem;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(16px);background:rgba(255,255,255,0.86);border-bottom:1px solid var(--border);transition:all 0.3s}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;letter-spacing:0.02em;color:var(--text)}
+  .nav-logo span{color:var(--alc)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-pill{background:var(--alc);color:#000;padding:0.45rem 1.1rem;border-radius:100px;font-size:0.8rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;transition:all 0.2s}
+  .nav-pill:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(212,160,23,0.35)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:8rem 3rem 6rem}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.18;animation:pulse 8s ease-in-out infinite alternate}
+  .hero-orb.o1{width:700px;height:700px;top:-200px;left:-200px;background:radial-gradient(circle,var(--alc),transparent 70%);animation-delay:0s}
+  .hero-orb.o2{width:500px;height:500px;bottom:-100px;right:-100px;background:radial-gradient(circle,var(--drg),transparent 70%);animation-delay:3s}
+  .hero-orb.o3{width:400px;height:400px;top:40%;left:60%;background:radial-gradient(circle,var(--tob),transparent 70%);animation-delay:5s}
+  @keyframes pulse{from{transform:scale(1) translate(0,0);opacity:0.12}to{transform:scale(1.15) translate(30px,-20px);opacity:0.22}}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
+  .hero-content{position:relative;z-index:1;text-align:center;max-width:860px}
+  .hero-tag{display:inline-flex;align-items:center;gap:0.5rem;padding:0.4rem 1rem;border:1px solid rgba(212,160,23,0.3);border-radius:100px;font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--alc);margin-bottom:2rem;background:rgba(212,160,23,0.06)}
+  .hero-tag::before{content:'';width:6px;height:6px;background:var(--alc);border-radius:50%;animation:blink 2s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-bottom:1.5rem}
+  .hero h1 em{font-style:italic;color:var(--alc)}
+  .hero-sub{font-size:1.1rem;color:var(--muted);max-width:580px;margin:0 auto 3rem;font-weight:400;line-height:1.8}
+  .hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;border-radius:8px;font-size:0.9rem;font-weight:500;text-decoration:none;transition:all 0.25s;cursor:pointer;border:none}
+  .btn-gold{background:var(--alc);color:#000}
+  .btn-gold:hover{background:var(--alc2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(212,160,23,0.4)}
+  .btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+  .btn-outline:hover{background:var(--surface);transform:translateY(-2px)}
+  .hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:5rem;padding-top:4rem;border-top:1px solid var(--border)}
+  .hstat{text-align:center}
+  .hstat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;display:block}
+  .hstat-num.alc{color:var(--alc)}
+  .hstat-num.tob{color:var(--tob)}
+  .hstat-num.drg{color:var(--drg)}
+  .hstat-label{font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:0.25rem}
+  .hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:var(--subtle);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase}
+  .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,transparent,var(--subtle));animation:scrollpulse 2s ease-in-out infinite}
+  @keyframes scrollpulse{0%,100%{opacity:0.3;transform:scaleY(0.8)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* SECTIONS */
+  section{padding:7rem 3rem}
+  .container{max-width:1100px;margin:0 auto}
+  .section-label{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem}
+  .section-label span{height:1px;width:32px;background:var(--muted)}
+  .section-label p{font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.15;margin-bottom:1rem}
+  .section-desc{color:var(--muted);max-width:560px;line-height:1.85;margin-bottom:4rem;font-size:1rem}
+
+  /* DIVIDER */
+  .divider{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:0 3rem}
+
+  /* SUBSTANCE SECTIONS */
+  .substance{position:relative}
+  .substance-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-bottom:5rem}
+  .substance-icon{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:1.5rem;flex-shrink:0}
+  .substance-name{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;line-height:1;margin-bottom:0.75rem}
+  .substance-def{color:var(--muted);line-height:1.85;font-size:1rem}
+  .substance-accent{width:3px;height:100%;position:absolute;left:0;top:0;border-radius:0 4px 4px 0}
+
+  /* CARDS GRID */
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-bottom:1.5rem}
+  .card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:transform 0.3s,border-color 0.3s;cursor:default}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--accent,var(--alc)),transparent);opacity:0}
+  .card:hover{transform:translateY(-4px)}
+  .card:hover::before{opacity:1}
+  .card-icon{font-size:1.5rem;margin-bottom:1.25rem;display:block}
+  .card-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:0.75rem}
+  .card-list{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+  .card-list li{font-size:0.9rem;color:var(--muted);display:flex;align-items:flex-start;gap:0.6rem}
+  .card-list li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--accent,var(--alc));flex-shrink:0;margin-top:0.6rem}
+
+  /* ALCOHOL */
+  .alc-section .card:hover{border-color:rgba(212,160,23,0.3)}
+  .alc-section .card{--accent:var(--alc)}
+  .alc-section .substance-name{color:var(--alc)}
+  .alc-section .substance-icon{background:var(--alc-dim);border:1px solid rgba(212,160,23,0.2)}
+
+  /* TOBACCO */
+  .tob-section .card:hover{border-color:rgba(109,168,122,0.3)}
+  .tob-section .card{--accent:var(--tob)}
+  .tob-section .substance-name{color:var(--tob)}
+  .tob-section .substance-icon{background:var(--tob-dim);border:1px solid rgba(109,168,122,0.2)}
+
+  /* DRUGS */
+  .drg-section .card:hover{border-color:rgba(192,64,64,0.3)}
+  .drg-section .card{--accent:var(--drg)}
+  .drg-section .substance-name{color:var(--drg)}
+  .drg-section .substance-icon{background:var(--drg-dim);border:1px solid rgba(192,64,64,0.2)}
+
+  /* MECHANISM BADGE */
+  .mechanism{display:inline-flex;align-items:center;gap:0.5rem;padding:0.5rem 1rem;border-radius:100px;font-size:0.82rem;font-weight:500;margin-bottom:2.5rem}
+  .mechanism.alc{background:var(--alc-dim);color:var(--alc);border:1px solid rgba(212,160,23,0.2)}
+  .mechanism.tob{background:var(--tob-dim);color:var(--tob);border:1px solid rgba(109,168,122,0.2)}
+  .mechanism.drg{background:var(--drg-dim);color:var(--drg);border:1px solid rgba(192,64,64,0.2)}
+
+  /* DRUG TYPES */
+  .drug-types{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:4rem}
+  .dtype{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden}
+  .dtype::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+  .dtype.stim::after{background:linear-gradient(to right,var(--alc),transparent)}
+  .dtype.dep::after{background:linear-gradient(to right,#5b8fa8,transparent)}
+  .dtype.hal::after{background:linear-gradient(to right,var(--drg),transparent)}
+  .dtype-letter{font-family:'DM Mono',monospace;font-size:0.7rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.75rem;opacity:0.6}
+  .dtype-name{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;margin-bottom:0.5rem}
+  .dtype.stim .dtype-name{color:var(--alc)}
+  .dtype.dep .dtype-name{color:#5b8fa8}
+  .dtype.hal .dtype-name{color:var(--drg)}
+  .dtype-desc{font-size:0.88rem;color:var(--muted);margin-bottom:1.25rem;line-height:1.6}
+  .dtype-examples{display:flex;flex-wrap:wrap;gap:0.4rem}
+  .tag{display:inline-block;padding:0.25rem 0.65rem;border-radius:6px;font-size:0.78rem;font-weight:500;font-family:'DM Mono',monospace}
+  .tag.alc{background:rgba(212,160,23,0.1);color:var(--alc)}
+  .tag.blue{background:rgba(91,143,168,0.1);color:#5b8fa8}
+  .tag.red{background:rgba(192,64,64,0.1);color:var(--drg)}
+
+  /* COMPARISON TABLE */
+  .table-section{background:var(--bg2)}
+  .comparison-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--border)}
+  table{width:100%;border-collapse:collapse;min-width:720px}
+  thead tr{background:var(--bg3)}
+  thead th{padding:1.25rem 1.5rem;text-align:left;font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
+  thead th:first-child{border-radius:16px 0 0 0}
+  thead th:last-child{border-radius:0 16px 0 0}
+  thead .th-alc{color:var(--alc)}
+  thead .th-tob{color:var(--tob)}
+  thead .th-drg{color:var(--drg)}
+  tbody tr{border-bottom:1px solid var(--border);transition:background 0.15s}
+  tbody tr:hover{background:rgba(255,255,255,0.02)}
+  tbody tr:last-child{border-bottom:none}
+  td{padding:1.1rem 1.5rem;font-size:0.88rem;vertical-align:top;line-height:1.6}
+  td:first-child{color:var(--muted);font-weight:500;font-size:0.82rem;letter-spacing:0.03em;white-space:nowrap;border-right:1px solid var(--border)}
+  .level{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;font-weight:500}
+  .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .dot.low{background:#5b8fa8}
+  .dot.med{background:var(--alc)}
+  .dot.high{background:var(--tob2)}
+  .dot.vhigh{background:var(--drg2)}
+
+  /* SIMILARITIES */
+  .sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+  .sim-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2rem;display:flex;gap:1.25rem;align-items:flex-start}
+  .sim-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--surface);line-height:1;flex-shrink:0;min-width:48px}
+  .sim-text{font-size:0.92rem;color:var(--muted);line-height:1.75;padding-top:0.4rem}
+
+  /* PREVENTION */
+  .prevention{background:var(--bg2)}
+  .prev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  .prev-card{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:2.5rem;text-align:center;transition:transform 0.3s,border-color 0.3s}
+  .prev-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,0.15)}
+  .prev-icon{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.5rem}
+  .prev-icon.fam{background:var(--alc-dim);border:1px solid rgba(212,160,23,0.2)}
+  .prev-icon.sch{background:var(--tob-dim);border:1px solid rgba(109,168,122,0.2)}
+  .prev-icon.soc{background:var(--drg-dim);border:1px solid rgba(192,64,64,0.2)}
+  .prev-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem}
+  .prev-list{list-style:none;text-align:left;display:flex;flex-direction:column;gap:0.75rem}
+  .prev-list li{display:flex;align-items:flex-start;gap:0.75rem;font-size:0.9rem;color:var(--muted)}
+  .prev-list li::before{content:'✓';font-size:0.75rem;font-weight:700;flex-shrink:0;margin-top:0.15rem;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .prev-card:nth-child(1) .prev-list li::before{background:var(--alc-dim);color:var(--alc)}
+  .prev-card:nth-child(2) .prev-list li::before{background:var(--tob-dim);color:var(--tob)}
+  .prev-card:nth-child(3) .prev-list li::before{background:var(--drg-dim);color:var(--drg)}
+
+  /* CONCLUSION */
+  .conclusion{text-align:center;padding:8rem 3rem}
+  .conclusion .big{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.5rem);font-weight:700;line-height:1.2;max-width:740px;margin:0 auto 2rem}
+  .conclusion p{color:var(--muted);max-width:580px;margin:0 auto 3rem;line-height:1.85}
+  .conclusion em{color:var(--alc);font-style:normal;font-weight:600}
+
+  /* FOOTER */
+  footer{padding:3rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--muted)}
+  .footer-logo span{color:var(--alc)}
+  footer p{font-size:0.8rem;color:var(--subtle)}
+
+  /* FADE IN */
+  .fade-in{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+  .fade-in.d1{transition-delay:0.1s}
+  .fade-in.d2{transition-delay:0.2s}
+  .fade-in.d3{transition-delay:0.3s}
+  .fade-in.d4{transition-delay:0.4s}
+
+  /* RISK BARS */
+  .risk-bars{display:flex;flex-direction:column;gap:1rem;padding:1.5rem;background:var(--bg3);border-radius:12px;border:1px solid var(--border)}
+  .risk-row{display:grid;grid-template-columns:130px 1fr 40px;align-items:center;gap:1rem}
+  .risk-label{font-size:0.82rem;color:var(--muted);text-align:right}
+  .risk-track{height:6px;background:var(--surface);border-radius:100px;overflow:hidden}
+  .risk-fill{height:100%;border-radius:100px;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(0.34,1.56,0.64,1)}
+  .risk-fill.visible{transform:scaleX(1)}
+  .risk-val{font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted)}
+  .risk-fill.alc{background:linear-gradient(to right,rgba(212,160,23,0.4),var(--alc))}
+  .risk-fill.tob{background:linear-gradient(to right,rgba(109,168,122,0.4),var(--tob))}
+  .risk-fill.drg{background:linear-gradient(to right,rgba(192,64,64,0.4),var(--drg))}
+
+  /* QUOTE */
+  .pull-quote{border-left:3px solid var(--alc);padding:1.5rem 2rem;margin:3rem 0;background:var(--alc-dim);border-radius:0 12px 12px 0}
+  .pull-quote p{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;color:var(--text);line-height:1.6}
+
+  @media(max-width:768px){
+    nav{padding:1rem 1.5rem}
+    .nav-links{display:none}
+    section{padding:5rem 1.5rem}
+    .substance-header{grid-template-columns:1fr}
+    .drug-types,.prev-grid{grid-template-columns:1fr}
+    .hero-stats{gap:2rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Analiza <span>Shkencore</span></div>
+  <ul class="nav-links">
+    <li><a href="#alkooli">Alkooli</a></li>
+    <li><a href="#duhani">Duhani</a></li>
+    <li><a href="#drogat">Drogat</a></li>
+    <li><a href="#krahasimi">Krahasimi</a></li>
+    <li><a href="#parandalimi">Parandalimi</a></li>
+  </ul>
+  <div class="nav-pill">Lexo Tani</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-orb o1"></div>
+    <div class="hero-orb o2"></div>
+    <div class="hero-orb o3"></div>
+  </div>
+  <div class="hero-content fade-in">
+    <div class="hero-tag">Analizë e Plotë Krahasuese</div>
+    <h1>Varësia nga Alkooli, Duhani<br>dhe <em>Drograt</em></h1>
+    <p class="hero-sub">Ndikimi biologjik, psikologjik dhe social — një studim i thelluar mbi substancat që rrezikojnë shëndetin publik dhe zhvillimin e individit.</p>
+    <div class="hero-ctas">
+      <a href="#alkooli" class="btn btn-gold">Zbulo Analizën ↓</a>
+      <a href="#krahasimi" class="btn btn-outline">Tabelë Krahasuese</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-num alc">7,000+</span>
+        <div class="hstat-label">Kimikate në tym duhani</div>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num tob">18</span>
+        <div class="hstat-label">Faktorë krahasues</div>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num drg">3</span>
+        <div class="hstat-label">Kategori substancash</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Rrëshqit poshtë</span>
+  </div>
+</div>
+
+<!-- ALCOHOL -->
+<section id="alkooli" class="alc-section substance">
+  <div class="container">
+    <div class="section-label fade-in"><span></span><p>01 — Substanca e Parë</p></div>
+    <div class="substance-header">
+      <div>
+        <div class="substance-icon">🍷</div>
+        <div class="substance-name fade-in">Alkooli</div>
+        <div class="mechanism alc">⚡ Depresant i Sistemit Nervor Qendror</div>
+        <p class="substance-def fade-in">Alkooli është një substancë psikoaktive që përmban <strong>etanol</strong>, e prodhuar nëpërmjet fermentimit të sheqernave. Pas konsumimit, absorbohet shpejt në gjak dhe transportohet drejt trurit, duke ndikuar drejtpërdrejt mbi neurotransmetuesit përgjegjës për koordinimin, emocionet, kujtesën dhe kontrollin e sjelljes.</p>
+      </div>
+      <div class="fade-in d2">
+        <div class="risk-bars">
+          <p style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem">Profili i Rrezikut</p>
+          <div class="risk-row">
+            <div class="risk-label">Varësia fizike</div>
+            <div class="risk-track"><div class="risk-fill alc" style="width:70%"></div></div>
+            <div class="risk-val">70%</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-label">Varësia psik.</div>
+            <div class="risk-track"><div class="risk-fill alc" style="width:65%"></div></div>
+            <div class="risk-val">65%</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-label">Rreziku mbidozë</div>
+            <div class="risk-track"><div class="risk-fill alc" style="width:50%"></div></div>
+            <div class="risk-val">50%</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-label">Ndikimi social</div>
+            <div class="risk-track"><div class="risk-fill alc" style="width:80%"></div></div>
+            <div class="risk-val">80%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card fade-in d1">
+        <span class="card-icon">⚡</span>
+        <div class="card-title">Efektet Afatshkurtra</div>
+        <ul class="card-list">
+          <li>Marramendje dhe çrregullime ekuilibri</li>
+          <li>Ulje e refleksit dhe koncentrimit</li>
+          <li>Të folur i paqartë</li>
+          <li>Sjellje agresive ose euforike</li>
+          <li>Të vjella dhe dehidrim</li>
+          <li>Humbje vetëdijeje në raste ekstreme</li>
+        </ul>
+      </div>
+      <div class="card fade-in d2">
+        <span class="card-icon">🫀</span>
+        <div class="card-title">Efektet Fizike Afatgjata</div>
+        <ul class="card-list">
+          <li>Cirroza e mëlçisë</li>
+          <li>Hepatiti alkoolik</li>
+          <li>Hipertensioni arterial</li>
+          <li>Sëmundjet kardiovaskulare</li>
+          <li>Dëmtime të pankreasit</li>
+          <li>Dobësim i sistemit imunitar</li>
+        </ul>
+      </div>
+      <div class="card fade-in d3">
+        <span class="card-icon">🧠</span>
+        <div class="card-title">Efektet Neurologjike</div>
+        <ul class="card-list">
+          <li>Depresion dhe ankth kronik</li>
+          <li>Humbje progresive e kujtesës</li>
+          <li>Dëmtime njohëse</li>
+          <li>Varësi psikologjike e thellë</li>
+          <li>Çrregullime emocionale</li>
+        </ul>
+      </div>
+      <div class="card fade-in d4">
+        <span class="card-icon">👨‍👩‍👧</span>
+        <div class="card-title">Pasojat Sociale</div>
+        <ul class="card-list">
+          <li>Dhunë në familje</li>
+          <li>Aksidente automobilistike</li>
+          <li>Konflikte dhe izolim social</li>
+          <li>Probleme ekonomike serioze</li>
+          <li>Braktisje shkollës ose punës</li>
+          <li>Ulje e produktivitetit</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TOBACCO -->
+<section id="duhani" class="tob-section substance">
+  <div class="container">
+    <div class="section-label fade-in"><span></span><p>02 — Substanca e Dytë</p></div>
+    <div class="substance-header">
+      <div>
+        <div class="substance-icon">🚬</div>
+        <div class="substance-name fade-in">Duhani</div>
+        <div class="mechanism tob">🧬 Stimulues i Receptorëve të Nikotinës</div>
+        <p class="substance-def fade-in">Duhani është produkt bimor me <strong>nikotin</strong> si përbërës aktiv kryesor. Tymi i tij përmban mbi <strong>7,000 substanca kimike</strong>, shumë prej të cilave janë toksike dhe kancerogjene. Nikotina krijon varësi të fortë duke stimuluar receptorët e trurit dhe duke lëshuar dopaminë.</p>
+      </div>
+      <div class="fade-in d2">
+        <div class="risk-bars">
+          <p style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem">Profili i Rrezikut</p>
+          <div class="risk-row">
+            <div class="risk-label">Varësia fizike</div>
+            <div class="risk-track"><div class="risk-fill tob" style="width:85%"></div></div>
+            <div class="risk-val">85%</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-label">Varësia psik.</div>
+            <div class="risk-track"><div class="risk-fill tob" style="width:80%"></div></div>
+            <div class="risk-val">80%</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-label">Rreziku vdekjes</div>
+            <div class="risk-track"><div class="risk-fill tob" style="width:90%"></div></div>
+            <div class="risk-val">90%</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-label">Ndikimi pasiv</div>
+            <div class="risk-track"><div class="risk-fill tob" style="width:75%"></div></div>
+            <div class="risk-val">75%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card fade-in d1">
+        <span class="card-icon">☠️</span>
+        <div class="card-title">Kimikatet Kryesore</div>
+        <ul class="card-list">
+          <li><strong style="color:var(--tob)">Nikotina</strong> — shkakton varësi intensive</li>
+          <li><strong style="color:var(--tob)">Katrani</strong> — dëmton mushkëritë kronike</li>
+          <li><strong style="color:var(--tob)">Monoksidi karbonit</strong> — ul oksigjenimin</li>
+          <li><strong style="color:var(--tob)">Amoniaku</strong> — toksik për organizmin</li>
+          <li>Metale të rënda — efekte kancerogjene</li>
+        </ul>
+      </div>
+      <div class="card fade-in d2">
+        <span class="card-icon">🫁</span>
+        <div class="card-title">Efektet Afatgjata Fizike</div>
+        <ul class="card-list">
+          <li>Kancer i mushkërive (shkaktari kryesor)</li>
+          <li>Bronkit kronik dhe emfizemë</li>
+          <li>Sëmundje koronare</li>
+          <li>Goditje cerebrale</li>
+          <li>Zverdhje dhëmbësh dhe plakje e hershme</li>
+          <li>Dobësim i nuhatjes dhe shijes</li>
+        </ul>
+      </div>
+      <div class="card fade-in d3">
+        <span class="card-icon">👶</span>
+        <div class="card-title">Duhani Pasiv</div>
+        <ul class="card-list">
+          <li>Dëmton personat që nuk pinë duhan</li>
+          <li>Fëmijët — grupi më i rrezikuar</li>
+          <li>Gratë shtatzëna — rrezik fetal</li>
+          <li>Shkakton astmë dhe infeksione</li>
+          <li>Probleme në zhvillimin fetal</li>
+          <li>Infeksione respiratore të shpeshta</li>
+        </ul>
+      </div>
+      <div class="card fade-in d4">
+        <span class="card-icon">⏱️</span>
+        <div class="card-title">Efektet Afatshkurtra</div>
+        <ul class="card-list">
+          <li>Rritje e tensionit arterial</li>
+          <li>Rritje e rrahjeve të zemrës</li>
+          <li>Frymëmarrje e rënduar</li>
+          <li>Ulje e kapacitetit fizik</li>
+          <li>Kollë dhe irritim respirator</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DRUGS -->
+<section id="drogat" class="drg-section substance">
+  <div class="container">
+    <div class="section-label fade-in"><span></span><p>03 — Substanca e Tretë</p></div>
+    <div class="substance-header">
+      <div>
+        <div class="substance-icon">💊</div>
+        <div class="substance-name fade-in">Drogat</div>
+        <div class="mechanism drg">⚠️ Ndryshojnë funksionin e SNQ</div>
+        <p class="substance-def fade-in">Drogat janë substanca natyrale ose sintetike që ndikojnë intensivisht në funksionimin e sistemit nervor qendror, duke ndryshuar perceptimin, emocionet dhe sjelljen. Shumica krijojnë <strong>varësi të fortë fizike dhe psikologjike</strong> shumë shpejt dhe paraqesin rrezikun më të lartë të mbidozës.</p>
+      </div>
+      <div class="fade-in d2">
+        <div class="risk-bars">
+          <p style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem">Profili i Rrezikut</p>
+          <div class="risk-row">
+            <div class="risk-label">Varësia fizike</div>
+            <div class="risk-track"><div class="risk-fill drg" style="width:95%"></div></div>
+            <div class="risk-val">95%</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-label">Varësia psik.</div>
+            <div class="risk-track"><div class="risk-fill drg" style="width:98%"></div></div>
+            <div class="risk-val">98%</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-label">Rreziku mbidozë</div>
+            <div class="risk-track"><div class="risk-fill drg" style="width:92%"></div></div>
+            <div class="risk-val">92%</div>
+          </div>
+          <div class="risk-row">
+            <div class="risk-label">Kriminaliteti</div>
+            <div class="risk-track"><div class="risk-fill drg" style="width:88%"></div></div>
+            <div class="risk-val">88%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drug-types fade-in">
+      <div class="dtype stim">
+        <div class="dtype-letter">A — Lloji 01</div>
+        <div class="dtype-name">Stimuluese</div>
+        <p class="dtype-desc">Rrisin aktivitetin nervor dhe energjinë, duke shkaktuar gjendje euforike me pasoja të rënda.</p>
+        <div class="dtype-examples">
+          <span class="tag alc">Kokaina</span>
+          <span class="tag alc">Amfetaminat</span>
+        </div>
+      </div>
+      <div class="dtype dep">
+        <div class="dtype-letter">B — Lloji 02</div>
+        <div class="dtype-name">Depresante</div>
+        <p class="dtype-desc">Ngadalësojnë aktivitetin e trurit dhe sistemin nervor, duke prodhuar efekte sedative.</p>
+        <div class="dtype-examples">
+          <span class="tag blue">Heroina</span>
+          <span class="tag blue">Morfina</span>
+          <span class="tag blue">Barbituratet</span>
+        </div>
+      </div>
+      <div class="dtype hal">
+        <div class="dtype-letter">C — Lloji 03</div>
+        <div class="dtype-name">Halucinogjene</div>
+        <p class="dtype-desc">Ndryshojnë perceptimin e realitetit dhe shkaktojnë çrregullime të rënda mendore.</p>
+        <div class="dtype-examples">
+          <span class="tag red">LSD</span>
+          <span class="tag red">Ekstazia</span>
+          <span class="tag red">Kanabisi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card fade-in d1">
+        <span class="card-icon">🌪️</span>
+        <div class="card-title">Efektet Afatshkurtra</div>
+        <ul class="card-list">
+          <li>Çrregullime emocionale të rënda</li>
+          <li>Halucinacione dhe paranojë</li>
+          <li>Rritje e agresivitetit</li>
+          <li>Sjellje impulsive dhe të rrezikshme</li>
+          <li>Humbje e kontrollit total</li>
+        </ul>
+      </div>
+      <div class="card fade-in d2">
+        <span class="card-icon">🧬</span>
+        <div class="card-title">Efektet Fizike Afatgjata</div>
+        <ul class="card-list">
+          <li>Dëmtime të rënda të trurit</li>
+          <li>Sëmundje të zemrës</li>
+          <li>Infeksione nga gjilpërat (HIV, hepatiti)</li>
+          <li>Mbidozë — vdekje e menjëhershme</li>
+          <li>Shkatërrim i organeve vitale</li>
+        </ul>
+      </div>
+      <div class="card fade-in d3">
+        <span class="card-icon">🧩</span>
+        <div class="card-title">Efektet Psikologjike</div>
+        <ul class="card-list">
+          <li>Depresion i rëndë kronik</li>
+          <li>Psikozë dhe çrregullime mendore</li>
+          <li>Humbje e identitetit social</li>
+          <li>Varësi ekstreme e pakthyeshme</li>
+          <li>Paranojë dhe frika e vazhdueshme</li>
+        </ul>
+      </div>
+      <div class="card fade-in d4">
+        <span class="card-icon">🏚️</span>
+        <div class="card-title">Pasojat Sociale</div>
+        <ul class="card-list">
+          <li>Kriminalitet i lartë</li>
+          <li>Izolim total social</li>
+          <li>Braktisje shkollore dhe papunësi</li>
+          <li>Varfëri dhe pashpresë</li>
+          <li>Shkatërrim i marrëdhënieve familjare</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section id="krahasimi" class="table-section">
+  <div class="container">
+    <div class="section-label fade-in"><span></span><p>04 — Krahasim i Detajuar</p></div>
+    <h2 class="section-title fade-in">Tabelë Krahasuese<br><em style="font-style:italic;color:var(--muted)">e Zgjeruar</em></h2>
+    <p class="section-desc fade-in">18 faktorë të analizuar krah me krah për të kuptuar diferencat dhe ngjashmëritë midis tri substancave.</p>
+
+    <div class="comparison-wrap fade-in">
+      <table>
+        <thead>
+          <tr>
+            <th>Elementi</th>
+            <th class="th-alc">🍷 Alkooli</th>
+            <th class="th-tob">🚬 Duhani</th>
+            <th class="th-drg">💊 Droga</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Substanca aktive</td><td>Etanol</td><td>Nikotinë</td><td>Kokainë, heroinë, THC, LSD</td></tr>
+          <tr><td>Statusi ligjor</td><td>I ligjshëm (mbi moshën)</td><td>I ligjshëm me kufizime</td><td>Shumica ilegale</td></tr>
+          <tr><td>Mënyra e përdorimit</td><td>Konsumim oral</td><td>Tymosje / përtypje</td><td>Injektim, tymosje, thithje</td></tr>
+          <tr><td>Veprimi në tru</td><td>Ngadalëson SNQ</td><td>Stimulon receptorët</td><td>Ndryshon aktivitetin nervor</td></tr>
+          <tr><td>Shpejtësia varësisë</td><td><span class="level"><span class="dot med"></span>Mesatare</span></td><td><span class="level"><span class="dot high"></span>E lartë</span></td><td><span class="level"><span class="dot vhigh"></span>Shumë e lartë</span></td></tr>
+          <tr><td>Varësia fizike</td><td>Po</td><td>Po</td><td>Po, shumë e fortë</td></tr>
+          <tr><td>Varësia psikologjike</td><td>Po</td><td>Po</td><td>Ekstreme</td></tr>
+          <tr><td>Organet e prekura</td><td>Mëlçia, truri, zemra</td><td>Mushkëritë, zemra</td><td>Truri, zemra, SNQ</td></tr>
+          <tr><td>Efektet afatshkurtra</td><td>Marramendje, dehje</td><td>Kollë, frymëmarrje</td><td>Halucinacione, krizë</td></tr>
+          <tr><td>Efektet afatgjata</td><td>Cirrozë, depresion</td><td>Kancer, emfizemë</td><td>Mbidozë, psikozë</td></tr>
+          <tr><td>Ndikimi psikologjik</td><td>Ankth, agresivitet</td><td>Nervozizëm, stres</td><td>Depresion, paranojë</td></tr>
+          <tr><td>Rreziku mbidozë</td><td><span class="level"><span class="dot med"></span>I moderuar</span></td><td><span class="level"><span class="dot low"></span>Shumë i ulët</span></td><td><span class="level"><span class="dot vhigh"></span>Shumë i lartë</span></td></tr>
+          <tr><td>Ndikimi tek të rinjtë</td><td>Ulje performance</td><td>Varësi e hershme</td><td>Izolim, kriminalitet</td></tr>
+          <tr><td>Rreziku vdekjes</td><td><span class="level"><span class="dot high"></span>I lartë kronik</span></td><td><span class="level"><span class="dot vhigh"></span>Shumë i lartë</span></td><td><span class="level"><span class="dot vhigh"></span>I lartë &amp; i menjëhershëm</span></td></tr>
+          <tr><td>Rehabilitimi</td><td>I mundur me trajtim</td><td>I mundur me terapi</td><td>Shumë i vështirë</td></tr>
+          <tr><td>Metodat parandalimit</td><td>Edukim, kontroll social</td><td>Fushata, ndalime publike</td><td>Edukim, ligj, trajtim</td></tr>
+          <tr><td>Ndikimi familjar</td><td>Konflikte, dhunë</td><td>Kosto ekonomike</td><td>Shkatërrim total</td></tr>
+          <tr><td>Ndikimi ekonomik</td><td>Humbje produktiviteti</td><td>Kosto mjekësore</td><td>Kriminalitet, papunësi</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SIMILARITIES -->
+<section>
+  <div class="container">
+    <div class="section-label fade-in"><span></span><p>05 — Ngjashmëritë</p></div>
+    <h2 class="section-title fade-in">Çfarë kanë të<br><em style="font-style:italic;color:var(--alc)">përbashkët</em></h2>
+    <p class="section-desc fade-in">Pavarësisht dallimeve, alkooli, duhani dhe drogat ndajnë karakteristika themelore të rrezikshme.</p>
+    <div class="sim-grid">
+      <div class="sim-card fade-in d1">
+        <div class="sim-num">01</div>
+        <div class="sim-text">Ndikojnë drejtpërdrejt në <strong>sistemin nervor qendror</strong> duke ndryshuar funksionimin normal të trurit</div>
+      </div>
+      <div class="sim-card fade-in d2">
+        <div class="sim-num">02</div>
+        <div class="sim-text">Krijojnë <strong>varësi fizike dhe psikologjike</strong> — trup dhe mendje bëhen të varura</div>
+      </div>
+      <div class="sim-card fade-in d3">
+        <div class="sim-num">03</div>
+        <div class="sim-text">Dëmtojnë <strong>organet jetësore</strong> — mëlçia, zemra, mushkëritë dhe truri</div>
+      </div>
+      <div class="sim-card fade-in d1">
+        <div class="sim-num">04</div>
+        <div class="sim-text">Shkaktojnë <strong>probleme sociale dhe ekonomike</strong> — konflikte, papunësi dhe varfëri</div>
+      </div>
+      <div class="sim-card fade-in d2">
+        <div class="sim-num">05</div>
+        <div class="sim-text">Rrisin rrezikun për <strong>sëmundje kronike dhe vdekje</strong> të parakohshme</div>
+      </div>
+      <div class="sim-card fade-in d3">
+        <div class="sim-num">06</div>
+        <div class="sim-text">Ndikojnë negativisht në <strong>zhvillimin e të rinjve</strong> — fizik, mendor dhe social</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PREVENTION -->
+<section id="parandalimi" class="prevention">
+  <div class="container">
+    <div class="section-label fade-in"><span></span><p>06 — Zgjidhja</p></div>
+    <h2 class="section-title fade-in">Roli i <em style="font-style:italic;color:var(--tob)">Shoqërisë</em><br>në Parandalim</h2>
+    <p class="section-desc fade-in">Lufte kundër substancave kërkon bashkëpunim ndërinstitucional — familja, shkolla dhe shteti.</p>
+    <div class="prev-grid">
+      <div class="prev-card fade-in d1">
+        <div class="prev-icon fam">👨‍👩‍👧</div>
+        <div class="prev-title" style="color:var(--alc)">Familja</div>
+        <ul class="prev-list">
+          <li>Krijon edukim dhe mbështetje emocionale të fortë</li>
+          <li>Kontrollon sjelljet e rrezikshme të fëmijëve</li>
+          <li>Ndihmon në komunikim dhe vetëbesim</li>
+          <li>Modeli i sjelljes pozitive nga prindërit</li>
+        </ul>
+      </div>
+      <div class="prev-card fade-in d2">
+        <div class="prev-icon sch">📚</div>
+        <div class="prev-title" style="color:var(--tob)">Shkolla</div>
+        <ul class="prev-list">
+          <li>Edukon për pasojat e substancave</li>
+          <li>Organizon aktivitete parandaluese</li>
+          <li>Identifikon rastet problematike herët</li>
+          <li>Promovon stil jetese të shëndetshëm</li>
+        </ul>
+      </div>
+      <div class="prev-card fade-in d3">
+        <div class="prev-icon soc">🏛️</div>
+        <div class="prev-title" style="color:var(--drg)">Shoqëria & Shteti</div>
+        <ul class="prev-list">
+          <li>Vendos ligje kufizuese efektive</li>
+          <li>Kontrollon tregtinë e substancave</li>
+          <li>Siguron trajtim dhe rehabilitim</li>
+          <li>Fushata ndërgjegjësuese kombëtare</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="conclusion">
+  <div class="container" style="max-width:800px">
+    <div class="section-label fade-in" style="justify-content:center"><span></span><p>Përfundim</p><span></span></div>
+    <div class="big fade-in">Edukimi është mbrojtja<br>më e fuqishme <em>që ekziston</em></div>
+    <p class="fade-in">Alkooli, duhani dhe drogat janë substanca me ndikim të madh negativ në shëndetin fizik, mendor dhe social të individit. Lufta kundër tyre kërkon bashkëpunim të gjerë shoqëror.</p>
+    <div class="pull-quote fade-in">
+      <p>"Edukimi, ndërgjegjësimi dhe promovimi i një stili jetese të shëndetshëm mbeten mënyrat më efektive për parandalimin e këtij fenomeni."</p>
+    </div>
+    <div class="hero-ctas" style="justify-content:center">
+      <a href="#alkooli" class="btn btn-gold">Riklexo Analizën ↑</a>
+      <a href="#krahasimi" class="btn btn-outline">Tabela Krahasuese</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Analiza <span>Shkencore</span></div>
+  <p>Analizë biologjike, psikologjike &amp; sociale — Material Edukativ</p>
+  <p style="color:var(--subtle);font-size:0.78rem">Alkooli · Duhani · Drogat</p>
+</footer>
+
+<script>
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})},{threshold:0.12});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+const riskObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.risk-fill').forEach(f=>f.classList.add('visible'))}})},{threshold:0.3});
+document.querySelectorAll('.risk-bars').forEach(el=>riskObs.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+
+let lastY=0;
+window.addEventListener('scroll',()=>{const y=window.scrollY;document.querySelector('nav').style.background=y>80?'rgba(7,8,14,0.95)':'rgba(7,8,14,0.85)';lastY=y},{passive:true});
+</script>
+</body>
+</html>
